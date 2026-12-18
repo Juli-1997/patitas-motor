@@ -449,3 +449,63 @@ La cola enlazada permite agregar y retirar elementos en tiempo constante porque 
 En cambio, al utilizar `shift()` en un arreglo, los elementos restantes deben desplazarse para ocupar las posiciones disponibles. Por eso esta operación tiene una complejidad O(n).
 
 **Conclusión:** La cola enlazada es una estructura adecuada para gestionar turnos veterinarios porque respeta el orden de llegada y permite insertar y retirar turnos eficientemente.
+
+## MiniReto 6: Sistema de recepción con prioridad
+
+### 1. Reglas de atención
+
+- Se utilizan dos colas: urgencias y consultas generales.
+- Las urgencias tienen prioridad.
+- Dentro de cada cola se respeta el orden de llegada.
+- Cada consulta dura 20 minutos.
+- Solo existe un consultorio.
+- Las consultas que ya comenzaron no se interrumpen.
+
+### 2. Cálculo manual
+
+| Orden | Mascota | Tipo | Hora de llegada | Hora de inicio | Espera |
+|---|---|---|---|---|---|
+| 1 | Toby | General | 8:00 | 8:00 | 0 min |
+| 2 | Luna | Urgencia | 8:10 | 8:20 | 10 min |
+| 3 | Kira | Urgencia | 8:25 | 8:40 | 15 min |
+| 4 | Rocky | Urgencia | 9:00 | 9:00 | 0 min |
+| 5 | Max | General | 8:05 | 9:20 | 75 min |
+| 6 | Simón | General | 8:20 | 9:40 | 80 min |
+| 7 | Nala | General | 8:40 | 10:00 | 80 min |
+
+### 3. Promedios de espera
+
+Urgencias:
+
+(10 + 15 + 0) / 3 = 8.33 minutos.
+
+Consultas generales:
+
+(0 + 75 + 80 + 80) / 4 = 58.75 minutos.
+
+### 4. Análisis
+
+El sistema prioriza las urgencias sin interrumpir las consultas que ya comenzaron. Por eso Toby fue atendido antes de Luna, aunque Luna llegó antes de que terminara su consulta.
+
+Después de atender todas las urgencias pendientes, se continuó con las consultas generales respetando su orden de llegada.
+
+### 5. Comparación entre cálculo manual y simulación
+
+Se ejecutó el programa `src/simulacion.js` para comprobar el orden de atención y los tiempos de espera.
+
+Los resultados del programa coincidieron con el cálculo manual realizado anteriormente.
+
+Se comprobó que:
+
+- Ninguna mascota fue atendida antes de su llegada.
+- Las urgencias tuvieron prioridad sobre las consultas generales.
+- Entre las urgencias se respetó el orden de llegada.
+- Entre las consultas generales también se respetó el orden de llegada.
+- Las consultas iniciadas no fueron interrumpidas.
+
+Los promedios obtenidos fueron:
+
+- Espera promedio de urgencias: 8.33 minutos.
+- Espera promedio de consultas generales: 58.75 minutos.
+
+**Resultado:** No se encontraron diferencias entre el cálculo manual y la simulación.

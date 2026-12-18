@@ -114,3 +114,23 @@ Se implementó una cola enlazada utilizando la clase `Nodo` para gestionar los t
 node pruebas/cola.js
 node pruebas/comparacion.js
 ```
+
+## MiniReto 6: Sistema de recepción con prioridad
+
+Se implementó un sistema de recepción veterinaria que utiliza dos colas FIFO:
+
+- Cola de urgencias.
+- Cola de consultas generales.
+
+Las urgencias tienen prioridad, pero se respeta el orden de llegada dentro de cada categoría.
+
+### Archivos
+
+- `src/Recepcion.js`: administra las dos colas y la prioridad.
+- `src/simulacion.js`: simula las llegadas y atenciones, calcula los tiempos de espera y los promedios.
+
+### Ejecutar la simulación
+
+```bash
+node src/simulacion.js
+```
