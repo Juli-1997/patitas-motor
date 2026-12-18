@@ -1,116 +1,91 @@
-# Patitas Motor v0.1
+# Patitas Motor 🐾
 
-Primera versión del motor de gestión de historiales clínicos de la veterinaria Patitas.
+Proyecto desarrollado para gestionar los historiales clínicos de mascotas mediante estructuras de datos en JavaScript.
 
-## Descripción
+## Objetivo
 
-Este proyecto implementa desde cero una estructura de datos de tipo lista enlazada utilizando JavaScript.
+Organizar las atenciones veterinarias de diferentes mascotas, permitiendo registrar, buscar, insertar y eliminar atenciones, además de generar reportes de sus historiales clínicos.
 
-## Tecnologías
+## Estructuras implementadas
 
-- Node.js
-- JavaScript
-- Git y GitHub
+- **Nodo:** representa cada elemento de la lista enlazada.
+- **ListaEnlazada:** permite agregar, buscar, insertar, eliminar y recorrer nodos.
+- **RegistroClinico:** administra un historial enlazado independiente para cada mascota.
+- **Objeto de historiales:** funciona como índice para consultar las listas de cada mascota.
 
-## Estructura
-
-- `src/Nodo.js`: definición de la clase Nodo.
-- `pruebas/nodos.js`: creación, enlace y recorrido de las atenciones clínicas.
-- `bitacora.md`: documentación del MiniReto 1.
-
-## Ejecución
-
-Desde la terminal, ejecutar:
-
-```bash
-node pruebas/nodos.js
-```
-
-## Estado
-
-MiniReto 1: Creación y recorrido manual de nodos.
-# Patitas Motor v0.1
-
-Motor de gestión de historiales clínicos para la veterinaria Patitas.
-
-## Descripción
-
-Proyecto desarrollado en JavaScript que implementa estructuras de datos propias para gestionar atenciones clínicas mediante listas enlazadas.
-
-## Tecnologías
-
-- JavaScript
-- Node.js
-- Git
-- GitHub
-
-## Estructura del proyecto
+## Organización del proyecto
 
 ```text
 patitas-motor/
 ├── src/
 │   ├── Nodo.js
-│   └── ListaEnlazada.js
+│   ├── ListaEnlazada.js
+│   ├── RegistroClinico.js
+│   └── reporte.js
 ├── pruebas/
 │   ├── nodos.js
-│   └── lista.js
+│   ├── lista.js
+│   └── operaciones.js
 ├── bitacora.md
 └── README.md
 ```
 
-## MiniRetos
+## Funcionalidades
 
-### MiniReto 1: Creación de nodos
+- Crear nodos y enlazarlos manualmente.
+- Agregar atenciones al inicio y al final.
+- Recorrer la lista y convertirla en un arreglo.
+- Buscar datos mediante funciones de condición.
+- Insertar después de un nodo específico.
+- Eliminar nodos sin perder las conexiones.
+- Administrar historiales de varias mascotas.
+- Generar reportes con cantidad de atenciones y costos totales.
+- Consultar la última vacunación registrada.
 
-Creación de nodos manuales y recorrido de atenciones clínicas.
+## Cómo ejecutar el proyecto
 
-### MiniReto 2: Lista enlazada
+Se necesita tener Node.js instalado.
 
-Implementación de una lista enlazada con cabeza, cola y tamaño.
+Desde la terminal, ubicarse en la carpeta principal del proyecto y ejecutar:
 
-Operaciones disponibles:
-
-- Agregar al inicio.
-- Agregar al final.
-- Recorrer mediante callback.
-- Convertir a arreglo.
-- Verificar si está vacía.
-- Obtener el tamaño.
-
-## Ejecución de pruebas
-
-Para probar los nodos:
+### Pruebas de nodos
 
 ```bash
 node pruebas/nodos.js
 ```
 
-Para probar la lista enlazada:
+### Pruebas de la lista enlazada
 
 ```bash
 node pruebas/lista.js
 ```
 
-## Estado
-
-- MiniReto 1: completado.
-- MiniReto 2: completado.
-
-## MiniReto 3: Búsqueda, inserción y eliminación
-
-Se agregaron operaciones para buscar datos, insertar nodos después de otro nodo y eliminar nodos de una lista enlazada.
-
-**Métodos implementados:**
-- `buscar(condicion)`
-- `insertarDespuesDe(condicion, dato)`
-- `eliminar(condicion)`
-
-**Pruebas:**
+### Pruebas de búsqueda, inserción y eliminación
 
 ```bash
 node pruebas/operaciones.js
 ```
 
-Se verificaron seis casos borde y una prueba adicional de búsqueda.
+### Generar reporte clínico
 
-**Complejidad:** las tres operaciones tienen complejidad O(n), porque necesitan recorrer la lista para localizar el nodo correspondiente.
+```bash
+node src/reporte.js
+```
+
+## Datos del reporte
+
+El sistema contiene los historiales de tres mascotas:
+
+| Mascota | Atenciones | Costo total |
+|---|---:|---:|
+| Lola | 3 | $275.000 |
+| Toby | 3 | $265.000 |
+| Mía | 2 | $280.000 |
+
+## Documentación
+
+En `bitacora.md` se encuentran los diagramas, las pruebas realizadas y el análisis de complejidad de las estructuras.
+
+## Versión
+
+**v0.1** — Integración de historiales clínicos, operaciones de listas enlazadas y generación de reportes.

@@ -354,3 +354,24 @@ En todas las pruebas se verificaron las referencias de cabeza y cola, el tamaño
 ## 11. Conclusión
 
 Las operaciones implementadas permiten buscar, insertar y eliminar nodos sin perder las conexiones de la lista enlazada. Se verificaron los casos borde y se comprobó que el tamaño y las referencias se actualizan correctamente.
+
+## MiniReto 4: 
+## 12. Comparación entre lista enlazada y arreglo
+
+Se comparan las operaciones de una lista simplemente enlazada y un arreglo:
+
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1), porque se utiliza la referencia cola. | O(1) amortizado, si hay espacio disponible; puede ser O(n) cuando necesita redimensionarse. |
+| Agregar al inicio | O(1), porque solo se actualiza la cabeza. | O(n), porque deben desplazarse los elementos existentes. |
+| Acceder a la atención número k | O(n), porque se recorren los nodos desde la cabeza. | O(1), porque se accede directamente mediante el índice. |
+| Buscar un elemento | O(n), porque se recorren los nodos. | O(n), porque se revisan los elementos uno por uno. |
+| Eliminar el primer elemento | O(1), porque se actualiza la cabeza. | O(n), porque deben desplazarse los elementos restantes. |
+
+### Análisis
+
+La lista enlazada facilita las inserciones y eliminaciones al inicio porque solo necesita actualizar referencias entre nodos.
+
+El arreglo permite acceder rápidamente a una posición específica mediante su índice, pero insertar o eliminar al inicio requiere desplazar los demás elementos.
+
+Ambas estructuras pueden ser útiles dependiendo de las operaciones que se necesiten realizar.
