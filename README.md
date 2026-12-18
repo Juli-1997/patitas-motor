@@ -148,3 +148,52 @@ También se desarrolló un editor de historiales clínicos que permite agregar y
 - `pruebas/editor.js`
 
 **Pruebas:** Se verificó la secuencia de agregar A, agregar B, eliminar A, deshacer dos veces, rehacer, agregar C e intentar rehacer nuevamente.
+
+## Versión v0.2 - Integración del motor Patitas
+
+### Funcionalidades
+
+El motor Patitas integra las siguientes estructuras de datos:
+
+- **Colas (FIFO):** organizan la recepción de mascotas y priorizan las urgencias.
+- **Pilas (LIFO):** permiten deshacer y rehacer acciones del historial clínico.
+- **Listas enlazadas:** almacenan las atenciones de cada mascota.
+- **Registro clínico:** administra los historiales individuales.
+- **Editor:** permite corregir registros equivocados.
+- **Recepción:** administra los turnos de urgencias y consultas generales.
+
+### Simulación completa
+
+La simulación representa una mañana de atención veterinaria con siete mascotas.
+
+Incluye:
+- Registro de llegadas.
+- Atención prioritaria de urgencias.
+- Cálculo de tiempos de espera.
+- Registro automático de las atenciones terminadas.
+- Corrección de un registro equivocado mediante deshacer.
+- Consulta de los historiales clínicos.
+- Validación cuando la sala está vacía.
+
+### Cómo ejecutar
+
+Desde la carpeta principal del proyecto, ejecuta:
+
+```bash
+node src/simulacion.js
+```
+
+Para probar las estructuras individualmente:
+
+```bash
+node pruebas/cola.js
+node pruebas/pila.js
+node pruebas/editor.js
+node pruebas/lista.js
+```
+
+### Resultado esperado
+
+La simulación atiende siete mascotas, calcula los promedios de espera y muestra los historiales clínicos actualizados.
+
+**Versión:** v0.2

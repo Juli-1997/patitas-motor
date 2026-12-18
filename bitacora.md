@@ -560,3 +560,51 @@ La prueba terminó correctamente.
 El historial final contiene A, B y C. La pila de rehacer queda vacía después de agregar C, por lo que el último intento de rehacer devuelve `false`.
 
 Se verificó que las acciones se puedan deshacer y rehacer sin perder ni alterar el orden de las atenciones.
+
+
+## MiniReto 8: Integración completa del motor Patitas - v0.2
+
+### 1. Integración de estructuras
+
+Se integraron las estructuras de datos desarrolladas anteriormente para construir una simulación completa de una mañana de atención veterinaria.
+
+### 2. Tabla de estructuras y complejidades
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales y complejidad |
+|---|---|---|---|
+| Cola | FIFO | Organizar las mascotas que esperan atención general o de urgencia. | Encolar: O(1), desencolar: O(1), consultar si está vacía: O(1). |
+| Pila | LIFO | Guardar las acciones para deshacer y rehacer registros clínicos. | Apilar: O(1), desapilar: O(1), ver tope: O(1). |
+| Lista enlazada | Secuencial | Almacenar las atenciones del historial clínico de cada mascota. | Agregar al inicio: O(1), agregar al final: O(1), buscar: O(n), eliminar: O(n), recorrer: O(n). |
+| RegistroClinico | Secuencial | Mantener los historiales separados por mascota. | Registrar atención: O(1), obtener historial: O(1), obtener mascotas: O(m), donde m es el número de mascotas. |
+| Recepcion | FIFO con prioridad | Administrar dos colas y llamar primero a las urgencias. | Registrar llegada: O(1), llamar siguiente: O(1). |
+| Editor | LIFO | Registrar acciones clínicas y permitir deshacer y rehacer. | Agregar: O(1), deshacer: O(n) en el peor caso por la búsqueda en la lista, rehacer: O(n) en el peor caso. |
+
+### 3. Simulación de la mañana
+
+Se utilizaron siete mascotas con diferentes horarios de llegada y tipos de atención.
+
+La recepción priorizó las urgencias sobre las consultas generales y se registraron las atenciones terminadas en los historiales correspondientes.
+
+### 4. Corrección de errores
+
+Se simuló un error en el que la atención de Kira fue registrada a nombre de Toby.
+
+Se utilizó el método `deshacer()` del Editor para retirar el registro equivocado y posteriormente se agregó la atención al historial correcto de Kira.
+
+### 5. Validación de sala vacía
+
+Se verificó que llamar a la siguiente mascota cuando las dos colas están vacías muestra un mensaje informativo y devuelve `null`, sin interrumpir la ejecución.
+
+### 6. Resultados
+
+- Total de mascotas atendidas: 7.
+- Promedio de espera de urgencias: 8.33 minutos.
+- Promedio de espera de consultas generales: 58.75 minutos.
+- Las siete atenciones quedaron registradas en los historiales correctos.
+- La simulación terminó sin errores.
+
+### 7. Conclusión
+
+La versión v0.2 integra colas, pilas y listas enlazadas en un mismo motor veterinario.
+
+Se comprobó el funcionamiento de la política de urgencias, el almacenamiento de historiales clínicos, la corrección de errores mediante deshacer y el manejo de una sala vacía.

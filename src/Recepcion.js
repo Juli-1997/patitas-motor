@@ -17,18 +17,19 @@ class Recepcion {
         }
     }
 
-    // Llamar primero a las urgencias
-    llamarSiguiente() {
-        if (!this.urgencias.estaVacia()) {
-            return this.urgencias.desencolar();
-        }
-
-        if (!this.generales.estaVacia()) {
-            return this.generales.desencolar();
-        }
-
-        return null;
+    
+llamarSiguiente() {
+    if (!this.urgencias.estaVacia()) {
+        return this.urgencias.desencolar();
     }
+
+    if (!this.generales.estaVacia()) {
+        return this.generales.desencolar();
+    }
+
+    console.log("Sala vacía: no hay mascotas esperando.");
+    return null;
+}
 }
 
 module.exports = Recepcion;
