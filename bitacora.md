@@ -657,3 +657,31 @@ La función comienza recibiendo la categoría Cirugías.
 **Resultado final:** `contarServicios(Cirugías)` devuelve 3.
 
 La recursividad permite que cada categoría se procese de la misma manera, sin importar cuántos niveles tenga. Las llamadas se acumulan en la pila hasta que llegan a categorías sin subcategorías, y luego sus resultados se devuelven a las llamadas anteriores.
+
+## MiniReto 10: Búsquedas, rutas y paquetes recursivos
+
+### Error común: aplicar el descuento en cada llamada recursiva
+
+Un error frecuente es aplicar el 10 % de descuento dentro de cada llamada de la función recursiva, en lugar de aplicarlo una sola vez al resultado final.
+
+Ejemplo con la categoría Cirugías:
+
+- Esterilización: $280.000 + $350.000 = $630.000.
+- Limpieza dental: $150.000.
+- Total sin descuento: $780.000.
+
+**Cálculo correcto:**
+
+Primero se suman todos los servicios y después se aplica el descuento:
+
+$780.000 × 0,90 = $702.000.
+
+**Cálculo incorrecto:**
+
+Si se aplica el descuento en cada llamada recursiva:
+
+- Esterilización: $630.000 × 0,90 = $567.000.
+- Limpieza dental: $150.000 × 0,90 = $135.000.
+- Cirugías vuelve a aplicar el descuento: ($567.000 + $135.000) × 0,90 = $631.800.
+
+El resultado es incorrecto porque se aplica el descuento más de una vez. Por eso, la suma recursiva debe estar separada de la función principal que aplica el descuento una sola vez.
