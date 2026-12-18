@@ -173,6 +173,80 @@ class ListaEnlazada {
     }
 
 
+    // =========================================
+    // OPERACIONES RECURSIVAS
+    // =========================================
+
+    // Obtener tamaño de forma recursiva
+    tamanioRecursivo() {
+        return this._contarNodos(this.cabeza);
+    }
+
+    _contarNodos(nodo) {
+        // Caso base
+        if (nodo === null) {
+            return 0;
+        }
+
+        // Caso recursivo
+        return 1 + this._contarNodos(nodo.siguiente);
+    }
+
+    // Calcular costo total de forma recursiva
+    costoTotalRecursivo() {
+        return this._sumarCostos(this.cabeza);
+    }
+
+    _sumarCostos(nodo) {
+        // Caso base
+        if (nodo === null) {
+            return 0;
+        }
+
+        // Caso recursivo
+        return nodo.dato.costo + this._sumarCostos(nodo.siguiente);
+    }
+
+    // Buscar un dato de forma recursiva
+    buscarRecursivo(condicion) {
+        return this._buscarNodo(this.cabeza, condicion);
+    }
+
+    _buscarNodo(nodo, condicion) {
+        // Caso base: llegamos al final
+        if (nodo === null) {
+            return null;
+        }
+
+        // Comprobar si el dato cumple la condición
+        if (condicion(nodo.dato)) {
+            return nodo.dato;
+        }
+
+        // Continuar con el siguiente nodo
+        return this._buscarNodo(nodo.siguiente, condicion);
+    }
+
+
+    // Imprimir la lista desde el último nodo hasta el primero
+    imprimirAlReves() {
+        this._imprimirInverso(this.cabeza);
+    }
+
+    _imprimirInverso(nodo) {
+        // Caso base: llegamos al final
+        if (nodo === null) {
+            return;
+        }
+
+        // Primero avanzar hasta el último nodo
+        this._imprimirInverso(nodo.siguiente);
+
+        // Después imprimir al regresar de las llamadas
+        console.log(nodo.dato);
+    }
+
+
     // Verificar si está vacía - O(1)
     estaVacia() {
         return this.tamanio === 0;
