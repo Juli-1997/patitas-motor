@@ -95,3 +95,22 @@ node pruebas/lista.js
 
 - MiniReto 1: completado.
 - MiniReto 2: completado.
+
+## MiniReto 3: Búsqueda, inserción y eliminación
+
+Se agregaron operaciones para buscar datos, insertar nodos después de otro nodo y eliminar nodos de una lista enlazada.
+
+**Métodos implementados:**
+- `buscar(condicion)`
+- `insertarDespuesDe(condicion, dato)`
+- `eliminar(condicion)`
+
+**Pruebas:**
+
+```bash
+node pruebas/operaciones.js
+```
+
+Se verificaron seis casos borde y una prueba adicional de búsqueda.
+
+**Complejidad:** las tres operaciones tienen complejidad O(n), porque necesitan recorrer la lista para localizar el nodo correspondiente.

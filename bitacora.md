@@ -224,3 +224,133 @@ Se implementó una lista enlazada desde cero utilizando referencias a cabeza y c
 
 Además, se verificó el orden de los datos, el tamaño y las referencias de la lista después de cada operación.
 
+# MiniReto 3:  Búsqueda, inserción y eliminación
+
+## 7. Eliminación de nodos en una lista enlazada
+
+Antes de implementar la eliminación, se representan los tres casos posibles:
+
+### Caso 1: Eliminar la cabeza
+
+**Antes:**
+
+```text
+cabeza
+  |
+  v
+ [A] -> [B] -> [C] -> null
+                  ^
+                  |
+                 cola
+```
+
+**Después de eliminar A:**
+
+```text
+cabeza
+  |
+  v
+ [B] -> [C] -> null
+          ^
+          |
+         cola
+```
+
+La cabeza ahora apunta al nodo B y el tamaño disminuye en uno.
+
+### Caso 2: Eliminar un nodo intermedio
+
+**Antes:**
+
+```text
+cabeza
+  |
+  v
+ [A] -> [B] -> [C] -> null
+                  ^
+                  |
+                 cola
+```
+
+**Después de eliminar B:**
+
+```text
+cabeza
+  |
+  v
+ [A] ------> [C] -> null
+               ^
+               |
+              cola
+```
+
+El nodo A apunta directamente al nodo C, evitando que la lista quede cortada.
+
+### Caso 3: Eliminar la cola
+
+**Antes:**
+
+```text
+cabeza
+  |
+  v
+ [A] -> [B] -> [C] -> null
+                  ^
+                  |
+                 cola
+```
+
+**Después de eliminar C:**
+
+```text
+cabeza
+  |
+  v
+ [A] -> [B] -> null
+          ^
+          |
+         cola
+```
+
+La cola se actualiza para apuntar al nodo B, y su referencia `siguiente` queda en `null`.
+
+## 8. Implementación de búsqueda, inserción y eliminación
+
+Se implementaron tres operaciones nuevas en la clase `ListaEnlazada`:
+
+- **buscar(condicion):** recorre la lista y devuelve el primer dato que cumple la condición. Si no existe, devuelve `null`.
+- **insertarDespuesDe(condicion, dato):** inserta un nuevo nodo después del primer nodo que cumple la condición. Si se inserta después de la cola, actualiza la referencia de la cola.
+- **eliminar(condicion):** utiliza dos referencias, `anterior` y `actual`, para encontrar y eliminar el primer nodo que cumple la condición, manteniendo las conexiones de la lista.
+
+## 9. Análisis de complejidad
+
+| Operación | Complejidad | Explicación |
+|---|---|---|
+| buscar | O(n) | Puede recorrer todos los nodos hasta encontrar el dato. |
+| insertarDespuesDe | O(n) | Debe buscar el nodo después del cual se insertará el nuevo. |
+| eliminar | O(n) | Debe recorrer la lista para encontrar el nodo y su anterior. |
+
+### ¿Por qué eliminar la cola requiere recorrer la lista?
+
+En una lista simplemente enlazada cada nodo solamente conoce al siguiente. La cola no tiene una referencia al nodo anterior.
+
+Por eso, para eliminar la cola debemos recorrer la lista desde la cabeza hasta encontrar el nodo que está justo antes de ella. Después, ese nodo se convierte en la nueva cola y su referencia `siguiente` debe quedar en `null`.
+
+## 10. Pruebas realizadas
+
+Se ejecutaron seis pruebas para verificar los casos solicitados:
+
+1. Eliminar en una lista vacía: devuelve `null` y mantiene cabeza y cola en `null`.
+2. Eliminar el único nodo: la lista queda vacía y su tamaño es cero.
+3. Eliminar la cabeza: la cabeza pasa al siguiente nodo.
+4. Eliminar la cola: la cola pasa al nodo anterior y su `siguiente` queda en `null`.
+5. Eliminar un dato inexistente: devuelve `null` y no modifica la lista.
+6. Insertar después de la cola: el nuevo nodo se convierte en la cola.
+
+También se probó la búsqueda de un dato existente y uno inexistente.
+
+En todas las pruebas se verificaron las referencias de cabeza y cola, el tamaño y el contenido de la lista.
+
+## 11. Conclusión
+
+Las operaciones implementadas permiten buscar, insertar y eliminar nodos sin perder las conexiones de la lista enlazada. Se verificaron los casos borde y se comprobó que el tamaño y las referencias se actualizan correctamente.
