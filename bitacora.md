@@ -509,3 +509,54 @@ Los promedios obtenidos fueron:
 - Espera promedio de consultas generales: 58.75 minutos.
 
 **Resultado:** No se encontraron diferencias entre el cálculo manual y la simulación.
+
+
+## MiniReto 7: Pilas y sistema de deshacer/rehacer
+
+### 1. Implementación de la pila
+
+Se creó la clase `Pila.js` utilizando nodos enlazados.
+
+Se eligió esta estructura porque permite agregar y retirar elementos desde el tope sin recorrer la estructura ni desplazar otros elementos.
+
+Las operaciones tienen complejidad O(1):
+
+- `apilar(dato)`: agrega un elemento al tope.
+- `desapilar()`: retira y devuelve el elemento del tope.
+- `verTope()`: consulta el elemento del tope.
+- `estaVacia()`: comprueba si la pila está vacía.
+- `tamanio()`: devuelve la cantidad de elementos.
+
+### 2. Implementación del editor
+
+Se creó `Editor.js`, que utiliza dos pilas:
+
+- Pila de deshacer: almacena las acciones realizadas.
+- Pila de rehacer: almacena las acciones que se deshicieron.
+
+Cada acción guarda su tipo, la mascota y la atención involucrada. En las eliminaciones también se guarda la posición original para recuperar correctamente el historial.
+
+Cuando se realiza una nueva acción, se limpia la pila de rehacer.
+
+### 3. Secuencia de pruebas
+
+Se utilizó la mascota Lola y tres atenciones: A, B y C.
+
+| Paso | Acción | Historial | Deshacer (tope primero) | Rehacer (tope primero) |
+|---|---|---|---|---|
+| 1 | Agregar A | A | Agregar A | Vacía |
+| 2 | Agregar B | A, B | Agregar B, Agregar A | Vacía |
+| 3 | Eliminar A | B | Eliminar A, Agregar B, Agregar A | Vacía |
+| 4 | Deshacer eliminación | A, B | Agregar B, Agregar A | Eliminar A |
+| 5 | Deshacer agregado B | A | Agregar A | Agregar B, Eliminar A |
+| 6 | Rehacer agregado B | A, B | Agregar B, Agregar A | Eliminar A |
+| 7 | Agregar C | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+| 8 | Intentar rehacer | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+
+### 4. Resultado
+
+La prueba terminó correctamente.
+
+El historial final contiene A, B y C. La pila de rehacer queda vacía después de agregar C, por lo que el último intento de rehacer devuelve `false`.
+
+Se verificó que las acciones se puedan deshacer y rehacer sin perder ni alterar el orden de las atenciones.

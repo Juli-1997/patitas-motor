@@ -99,6 +99,41 @@ class ListaEnlazada {
         return false;
     }
 
+    // Insertar un elemento en una posición específica - O(n)
+    insertarEnPosicion(indice, dato) {
+        if (indice < 0 || indice > this.tamanio) {
+            return false;
+        }
+
+        if (indice === 0) {
+            this.agregarAlInicio(dato);
+            return true;
+        }
+
+        if (indice === this.tamanio) {
+            this.agregarAlFinal(dato);
+            return true;
+        }
+
+        let actual = this.cabeza;
+        let posicion = 0;
+
+        while (posicion < indice - 1) {
+            actual = actual.siguiente;
+            posicion++;
+        }
+
+        const nuevoNodo = new Nodo(dato);
+
+        nuevoNodo.siguiente = actual.siguiente;
+        actual.siguiente = nuevoNodo;
+
+        this.tamanio++;
+
+        return true;
+    }
+
+
     // Eliminar el primer nodo que cumpla una condición - O(n)
     eliminar(condicion) {
         let anterior = null;

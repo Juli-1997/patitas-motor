@@ -134,3 +134,17 @@ Las urgencias tienen prioridad, pero se respeta el orden de llegada dentro de ca
 ```bash
 node src/simulacion.js
 ```
+
+### MiniReto 7: Pilas y deshacer/rehacer
+
+Se implementó una estructura de datos tipo pila utilizando nodos enlazados, con operaciones de apilar, desapilar, consultar el tope, verificar si está vacía y obtener su tamaño.
+
+También se desarrolló un editor de historiales clínicos que permite agregar y eliminar atenciones, deshacer acciones y rehacerlas mediante dos pilas.
+
+**Archivos principales:**
+- `src/Pila.js`
+- `src/Editor.js`
+- `pruebas/pila.js`
+- `pruebas/editor.js`
+
+**Pruebas:** Se verificó la secuencia de agregar A, agregar B, eliminar A, deshacer dos veces, rehacer, agregar C e intentar rehacer nuevamente.
