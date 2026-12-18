@@ -375,3 +375,77 @@ La lista enlazada facilita las inserciones y eliminaciones al inicio porque solo
 El arreglo permite acceder rápidamente a una posición específica mediante su índice, pero insertar o eliminar al inicio requiere desplazar los demás elementos.
 
 Ambas estructuras pueden ser útiles dependiendo de las operaciones que se necesiten realizar.
+
+## Día 2: Implementación de una cola FIFO
+
+### 1. Representación de la cola
+
+Una cola FIFO (First In, First Out) funciona bajo el principio de que el primer elemento en ingresar es el primero en salir.
+
+Después de registrar a Lola, Toby y Mía, la cola queda así:
+
+```text
+frente                         final
+  |                              |
+  v                              v
+[Lola] ------> [Toby] ------> [Mía] ------> null
+```
+
+Después de atender a Lola:
+
+```text
+frente                  final
+  |                       |
+  v                       v
+[Toby] ------> [Mía] ------> null
+```
+
+La cantidad de elementos pasa de 3 a 2.
+
+### 2. Pruebas de funcionamiento
+
+Se implementaron cinco turnos veterinarios con los siguientes datos:
+
+- Lola
+- Toby
+- Mía
+- Max
+- Luna
+
+Se comprobó que los turnos se atienden en el mismo orden en que fueron registrados.
+
+También se verificó que:
+
+- `verFrente()` consulta el primer turno sin eliminarlo.
+- `desencolar()` retira el primer turno.
+- `desencolar()` retorna `null` cuando la cola está vacía.
+- Cuando la cola queda vacía, `frente` y `final` son `null`.
+
+### 3. Comparación de rendimiento
+
+Se comparó una cola enlazada con un arreglo de JavaScript utilizando 100.000 turnos.
+
+**Resultados obtenidos:**
+
+| Operación | Tiempo |
+|---|---|
+| Cola - encolar | 14.298ms |
+| Cola - desencolar | 2.253ms |
+| Arreglo - push | 3.879ms |
+| Arreglo - shift | 593.657ms |
+
+### 4. Análisis de complejidad
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar | O(1) | O(1) amortizado con push |
+| Desencolar | O(1) | O(n) con shift |
+| Ver frente | O(1) | O(1) |
+| Comprobar si está vacía | O(1) | O(1) |
+| Consultar tamaño | O(1) | O(1) |
+
+La cola enlazada permite agregar y retirar elementos en tiempo constante porque mantiene referencias al frente y al final. No necesita recorrer los nodos.
+
+En cambio, al utilizar `shift()` en un arreglo, los elementos restantes deben desplazarse para ocupar las posiciones disponibles. Por eso esta operación tiene una complejidad O(n).
+
+**Conclusión:** La cola enlazada es una estructura adecuada para gestionar turnos veterinarios porque respeta el orden de llegada y permite insertar y retirar turnos eficientemente.

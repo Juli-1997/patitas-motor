@@ -89,3 +89,28 @@ En `bitacora.md` se encuentran los diagramas, las pruebas realizadas y el análi
 ## Versión
 
 **v0.1** — Integración de historiales clínicos, operaciones de listas enlazadas y generación de reportes.
+
+## Cola FIFO
+
+Se implementó una cola enlazada utilizando la clase `Nodo` para gestionar los turnos de atención veterinaria.
+
+### Funcionalidades
+
+- `encolar(dato)`: agrega un turno al final de la cola.
+- `desencolar()`: retira y devuelve el primer turno.
+- `verFrente()`: consulta el primer turno sin retirarlo.
+- `estaVacia()`: comprueba si la cola está vacía.
+- `tamanio()`: devuelve la cantidad de turnos registrados.
+
+### Archivos
+
+- `src/Cola.js`: implementación de la cola enlazada.
+- `pruebas/cola.js`: pruebas de funcionamiento con cinco turnos.
+- `pruebas/comparacion.js`: comparación de rendimiento con 100.000 turnos.
+
+### Ejecutar las pruebas
+
+```bash
+node pruebas/cola.js
+node pruebas/comparacion.js
+```
