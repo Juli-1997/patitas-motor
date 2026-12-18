@@ -29,3 +29,69 @@ node pruebas/nodos.js
 ## Estado
 
 MiniReto 1: Creación y recorrido manual de nodos.
+# Patitas Motor v0.1
+
+Motor de gestión de historiales clínicos para la veterinaria Patitas.
+
+## Descripción
+
+Proyecto desarrollado en JavaScript que implementa estructuras de datos propias para gestionar atenciones clínicas mediante listas enlazadas.
+
+## Tecnologías
+
+- JavaScript
+- Node.js
+- Git
+- GitHub
+
+## Estructura del proyecto
+
+```text
+patitas-motor/
+├── src/
+│   ├── Nodo.js
+│   └── ListaEnlazada.js
+├── pruebas/
+│   ├── nodos.js
+│   └── lista.js
+├── bitacora.md
+└── README.md
+```
+
+## MiniRetos
+
+### MiniReto 1: Creación de nodos
+
+Creación de nodos manuales y recorrido de atenciones clínicas.
+
+### MiniReto 2: Lista enlazada
+
+Implementación de una lista enlazada con cabeza, cola y tamaño.
+
+Operaciones disponibles:
+
+- Agregar al inicio.
+- Agregar al final.
+- Recorrer mediante callback.
+- Convertir a arreglo.
+- Verificar si está vacía.
+- Obtener el tamaño.
+
+## Ejecución de pruebas
+
+Para probar los nodos:
+
+```bash
+node pruebas/nodos.js
+```
+
+Para probar la lista enlazada:
+
+```bash
+node pruebas/lista.js
+```
+
+## Estado
+
+- MiniReto 1: completado.
+- MiniReto 2: completado.
