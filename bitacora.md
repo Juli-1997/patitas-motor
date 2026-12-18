@@ -608,3 +608,52 @@ Se verificó que llamar a la siguiente mascota cuando las dos colas están vací
 La versión v0.2 integra colas, pilas y listas enlazadas en un mismo motor veterinario.
 
 Se comprobó el funcionamiento de la política de urgencias, el almacenamiento de historiales clínicos, la corrección de errores mediante deshacer y el manejo de una sala vacía.
+
+## Día 3
+
+## Reto 9: Catálogo recursivo de servicios
+
+### 1. Función contarServicios(categoria)
+
+- Caso base: Si la categoría no tiene subcategorías, se deja de hacer llamadas recursivas.
+- Reducción: Se procesa una subcategoría a la vez y se llama nuevamente a contarServicios.
+- Combinación: Se suman los servicios de la categoría actual y los resultados de todas sus subcategorías.
+
+### 2. Función listarCatalogo(categoria, nivel)
+
+- Caso base: Si no hay más subcategorías, termina el recorrido recursivo.
+- Reducción: Se recorre cada subcategoría aumentando el nivel de profundidad.
+- Combinación: Se muestran los nombres y servicios de cada categoría con una sangría correspondiente a su nivel.
+
+### 3. Función profundidad(categoria)
+
+- Caso base: Si la categoría no tiene subcategorías, su profundidad es 1.
+- Reducción: Se calcula recursivamente la profundidad de cada subcategoría.
+- Combinación: Se toma la mayor profundidad encontrada y se suma 1 por la categoría actual.
+
+### 4. Traza de la pila de llamadas: contarServicios(Cirugías)
+
+La función comienza recibiendo la categoría Cirugías.
+
+**Primera llamada: `contarServicios(Cirugías)`**
+- Cuenta los servicios de Cirugías: 0.
+- Encuentra dos subcategorías: Esterilización y Limpieza dental.
+- Llama recursivamente a cada una.
+
+**Segunda llamada: `contarServicios(Esterilización)`**
+- Cuenta sus servicios: 2 (Gata y Perra).
+- No tiene subcategorías.
+- Devuelve 2.
+
+**Tercera llamada: `contarServicios(Limpieza dental)`**
+- Cuenta sus servicios: 1 (Con anestesia).
+- No tiene subcategorías.
+- Devuelve 1.
+
+**Retorno de la primera llamada:**
+- Suma los resultados: 0 + 2 + 1.
+- Devuelve 3.
+
+**Resultado final:** `contarServicios(Cirugías)` devuelve 3.
+
+La recursividad permite que cada categoría se procese de la misma manera, sin importar cuántos niveles tenga. Las llamadas se acumulan en la pila hasta que llegan a categorías sin subcategorías, y luego sus resultados se devuelven a las llamadas anteriores.
