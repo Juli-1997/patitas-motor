@@ -685,3 +685,124 @@ Si se aplica el descuento en cada llamada recursiva:
 - Cirugías vuelve a aplicar el descuento: ($567.000 + $135.000) × 0,90 = $631.800.
 
 El resultado es incorrecto porque se aplica el descuento más de una vez. Por eso, la suma recursiva debe estar separada de la función principal que aplica el descuento una sola vez.
+
+
+## MiniReto 11: El historial recursivo
+
+### 1. Objetivo
+
+Aplicar recursividad sobre la lista enlazada para realizar operaciones sobre los historiales clínicos sin utilizar ciclos para recorrer sus nodos.
+
+### 2. Operaciones implementadas
+
+Se agregaron cuatro operaciones recursivas a la clase `ListaEnlazada`:
+
+- `tamanioRecursivo()`: cuenta la cantidad de nodos de la lista.
+- `costoTotalRecursivo()`: suma los costos almacenados en los datos de los nodos.
+- `buscarRecursivo(condicion)`: busca el primer elemento que cumple una condición.
+- `imprimirAlReves()`: muestra los elementos desde el último hasta el primero.
+
+### 3. Funcionamiento de la recursividad
+
+Cada operación utiliza un caso base para detener las llamadas y un caso recursivo para continuar con el siguiente nodo.
+
+En las operaciones de conteo y suma:
+
+- Caso base: cuando el nodo actual es `null`, devuelve 0.
+- Caso recursivo: procesa el dato actual y continúa con el siguiente nodo.
+
+En la búsqueda:
+
+- Caso base: cuando se llega a `null`, devuelve `null`.
+- Caso recursivo: comprueba el dato actual y, si no coincide, continúa con el siguiente nodo.
+
+En la impresión inversa, primero se llega al último nodo y después se imprime cada dato al regresar de las llamadas recursivas.
+
+### 4. Análisis de complejidad
+
+| Operación | Tiempo | Espacio auxiliar |
+|---|---|---|
+| tamanioRecursivo | O(n) | O(n) |
+| costoTotalRecursivo | O(n) | O(n) |
+| buscarRecursivo | O(n) | O(n) |
+| imprimirAlReves | O(n) | O(n) |
+
+El espacio auxiliar corresponde a las llamadas que se almacenan en la pila de ejecución.
+
+### 5. Pruebas realizadas
+
+Se creó el archivo `pruebas/recursividad.js` para verificar las operaciones recursivas.
+
+Se probaron historiales de diferentes mascotas y una lista de 100.000 nodos para observar el comportamiento de la recursividad con una cantidad grande de elementos.
+
+También se documentó el análisis de recursividad en `pruebas/analisis-recursividad.md`.
+
+### 6. Conclusión
+
+La recursividad permite recorrer y procesar los historiales clínicos utilizando llamadas a la misma función. Se comprobó que estas operaciones tienen complejidad temporal O(n), aunque requieren espacio adicional para almacenar las llamadas recursivas.
+
+
+## MiniReto 12: Patitas v1.0 - Integración final
+
+### 1. Objetivo
+
+Integrar los componentes desarrollados durante los 12 MiniRetos para construir una versión final del motor Patitas, organizada, funcional y documentada.
+
+### 2. Organización final del proyecto
+
+Se reorganizaron los archivos para separar las estructuras de datos de la lógica del dominio.
+
+- `src/estructuras/`: contiene Nodo, ListaEnlazada, Cola y Pila.
+- `src/dominio/`: contiene RegistroClinico, Recepcion, Editor y los archivos del catálogo.
+- `src/reporte.js`: genera reportes clínicos.
+- `src/simulacion.js`: ejecuta la simulación de recepción.
+- `demo.js`: reúne las cinco secciones de la demostración final.
+- `pruebas/todo.js`: ejecuta las pruebas generales.
+- `README.md`: contiene la documentación del producto.
+
+### 3. Demostración final
+
+Se creó `demo.js` para presentar el funcionamiento integrado del motor mediante cinco secciones:
+
+1. Catálogo de servicios: muestra la jerarquía de categorías y el total de servicios.
+2. Simulación de la mañana: representa la llegada y atención de siete mascotas, priorizando las urgencias.
+3. Corrección con deshacer y rehacer: demuestra cómo recuperar y restaurar registros clínicos.
+4. Historiales clínicos finales: muestra los registros después de las correcciones.
+5. Búsqueda y paquetes: encuentra un servicio, muestra su ruta y calcula el precio de un paquete con descuento.
+
+### 4. Pruebas generales
+
+Se creó `pruebas/todo.js` para comprobar las estructuras de datos y sus casos normales y límite.
+
+Se verificaron:
+
+- Creación y conexión de nodos.
+- Inserciones, búsquedas y eliminaciones en listas enlazadas.
+- Lista vacía y eliminación del único nodo.
+- Orden FIFO y casos de cola vacía.
+- Orden LIFO y casos de pila vacía.
+- Operaciones recursivas de la lista.
+
+**Resultado:** todas las pruebas generales finalizaron correctamente, sin pruebas fallidas.
+
+### 5. Documentación
+
+Se actualizó el `README.md` con:
+
+- Descripción y objetivo del producto.
+- Funcionalidades principales.
+- Organización de carpetas y archivos.
+- Estructuras de datos utilizadas.
+- Instrucciones de ejecución.
+- Tabla de complejidad temporal.
+- Justificación de las estructuras seleccionadas.
+
+También se actualizó esta bitácora para documentar los retos y las decisiones de implementación.
+
+### 6. Conclusión
+
+La versión Patitas v1.0 integra las estructuras de datos y funcionalidades desarrolladas durante la semana.
+
+El proyecto permite gestionar historiales clínicos, organizar turnos con prioridad, corregir registros, consultar servicios y calcular paquetes.
+
+La integración se verificó mediante la demostración completa y las pruebas generales.

@@ -1,199 +1,199 @@
 # Patitas Motor 🐾
 
-Proyecto desarrollado para gestionar los historiales clínicos de mascotas mediante estructuras de datos en JavaScript.
+**Versión 1.0**
 
-## Objetivo
+Motor de gestión veterinaria desarrollado en JavaScript con Node.js. Permite organizar los historiales clínicos de las mascotas, administrar turnos de atención, priorizar urgencias, corregir registros y consultar los servicios del catálogo.
 
-Organizar las atenciones veterinarias de diferentes mascotas, permitiendo registrar, buscar, insertar y eliminar atenciones, además de generar reportes de sus historiales clínicos.
+## 1. Objetivo del proyecto
 
-## Estructuras implementadas
+Desarrollar un sistema que utilice estructuras de datos para resolver las necesidades de una veterinaria:
 
-- **Nodo:** representa cada elemento de la lista enlazada.
-- **ListaEnlazada:** permite agregar, buscar, insertar, eliminar y recorrer nodos.
-- **RegistroClinico:** administra un historial enlazado independiente para cada mascota.
-- **Objeto de historiales:** funciona como índice para consultar las listas de cada mascota.
+- Registrar y consultar atenciones clínicas.
+- Administrar historiales independientes por mascota.
+- Organizar los turnos de recepción.
+- Dar prioridad a las urgencias.
+- Corregir registros mediante operaciones de deshacer y rehacer.
+- Consultar servicios, categorías, rutas y precios.
 
-## Organización del proyecto
+## 2. Funcionalidades principales
+
+### Historiales clínicos
+- Crear historiales independientes para cada mascota.
+- Agregar atenciones al inicio y al final.
+- Buscar, insertar y eliminar atenciones.
+- Consultar historiales y generar reportes.
+- Calcular costos y consultar vacunaciones.
+
+### Recepción veterinaria
+- Administrar turnos mediante colas FIFO.
+- Separar urgencias y consultas generales.
+- Dar prioridad a las urgencias.
+- Simular una jornada de atención y calcular tiempos de espera.
+
+### Corrección de registros
+- Registrar y eliminar atenciones.
+- Deshacer acciones mediante una pila.
+- Rehacer acciones mediante otra pila.
+
+### Catálogo de servicios
+- Organizar servicios mediante categorías y subcategorías.
+- Contar y buscar servicios.
+- Consultar la ruta de un servicio.
+- Calcular precios de paquetes con descuento.
+
+### Operaciones recursivas
+- Contar nodos.
+- Calcular costos totales.
+- Buscar elementos.
+- Imprimir la lista en orden inverso.
+
+## 3. Estructuras de datos utilizadas
+
+| Estructura | Uso en el proyecto |
+|---|---|
+| Nodo | Representa cada elemento y su conexión con el siguiente. |
+| Lista enlazada | Almacena las atenciones de cada mascota. |
+| Cola FIFO | Organiza los turnos de recepción. |
+| Pila LIFO | Permite deshacer y rehacer operaciones. |
+| Objeto de historiales | Permite acceder al historial de cada mascota. |
+| Objetos anidados | Organizan las categorías y servicios del catálogo. |
+
+## 4. Organización del proyecto
 
 ```text
 patitas-motor/
-├── src/
-│   ├── Nodo.js
-│   ├── ListaEnlazada.js
-│   ├── RegistroClinico.js
-│   └── reporte.js
-├── pruebas/
-│   ├── nodos.js
-│   ├── lista.js
-│   └── operaciones.js
+├── demo.js
+├── README.md
 ├── bitacora.md
-└── README.md
+│
+├── src/
+│   ├── estructuras/
+│   │   ├── Nodo.js
+│   │   ├── ListaEnlazada.js
+│   │   ├── Cola.js
+│   │   └── Pila.js
+│   │
+│   ├── dominio/
+│   │   ├── RegistroClinico.js
+│   │   ├── Recepcion.js
+│   │   ├── Editor.js
+│   │   ├── catalogo.js
+│   │   └── catalogoFunciones.js
+│   │
+│   ├── reporte.js
+│   └── simulacion.js
+│
+└── pruebas/
+    ├── todo.js
+    ├── nodos.js
+    ├── lista.js
+    ├── operaciones.js
+    ├── cola.js
+    ├── comparacion.js
+    ├── pila.js
+    ├── editor.js
+    ├── recursividad.js
+    └── analisis-recursividad.md
 ```
 
-## Funcionalidades
+## 5. Cómo ejecutar el proyecto
 
-- Crear nodos y enlazarlos manualmente.
-- Agregar atenciones al inicio y al final.
-- Recorrer la lista y convertirla en un arreglo.
-- Buscar datos mediante funciones de condición.
-- Insertar después de un nodo específico.
-- Eliminar nodos sin perder las conexiones.
-- Administrar historiales de varias mascotas.
-- Generar reportes con cantidad de atenciones y costos totales.
-- Consultar la última vacunación registrada.
+Se necesita tener [Node.js](https://nodejs.org/) instalado.
 
-## Cómo ejecutar el proyecto
+Abrir una terminal en la carpeta principal del proyecto.
 
-Se necesita tener Node.js instalado.
+### Ejecutar la demostración completa
 
-Desde la terminal, ubicarse en la carpeta principal del proyecto y ejecutar:
+```bash
+node demo.js
+```
 
-### Pruebas de nodos
+La demostración contiene cinco secciones:
+
+1. Catálogo de servicios y cantidad total.
+2. Simulación de la mañana con atención prioritaria de urgencias.
+3. Corrección de registros mediante deshacer y rehacer.
+4. Consulta de historiales clínicos finales.
+5. Búsqueda de servicios, ruta y precio de paquete.
+
+### Ejecutar las pruebas generales
+
+```bash
+node pruebas/todo.js
+```
+
+El archivo ejecuta pruebas de las estructuras de datos y muestra `OK` o `FALLA` para cada caso.
+
+### Ejecutar pruebas individuales
 
 ```bash
 node pruebas/nodos.js
-```
-
-### Pruebas de la lista enlazada
-
-```bash
 node pruebas/lista.js
-```
-
-### Pruebas de búsqueda, inserción y eliminación
-
-```bash
 node pruebas/operaciones.js
+node pruebas/cola.js
+node pruebas/comparacion.js
+node pruebas/pila.js
+node pruebas/editor.js
+node pruebas/recursividad.js
 ```
 
-### Generar reporte clínico
+### Ejecutar módulos individuales
 
 ```bash
+node src/simulacion.js
 node src/reporte.js
 ```
 
-## Datos del reporte
+## 6. Análisis de complejidad
 
-El sistema contiene los historiales de tres mascotas:
+La siguiente tabla presenta la complejidad temporal de las principales operaciones del proyecto.
 
-| Mascota | Atenciones | Costo total |
-|---|---:|---:|
-| Lola | 3 | $275.000 |
-| Toby | 3 | $265.000 |
-| Mía | 2 | $280.000 |
+| Estructura | Operación | Complejidad |
+|---|---|---|
+| Nodo | Crear nodo | O(1) |
+| Lista enlazada | Agregar al inicio | O(1) |
+| Lista enlazada | Agregar al final | O(1) |
+| Lista enlazada | Recorrer | O(n) |
+| Lista enlazada | Convertir a arreglo | O(n) |
+| Lista enlazada | Buscar | O(n) |
+| Lista enlazada | Insertar después de un nodo | O(n) |
+| Lista enlazada | Insertar en una posición | O(n) |
+| Lista enlazada | Eliminar por condición | O(n) |
+| Lista enlazada | Contar nodos recursivamente | O(n) |
+| Lista enlazada | Sumar costos recursivamente | O(n) |
+| Lista enlazada | Buscar recursivamente | O(n) |
+| Lista enlazada | Imprimir al revés | O(n) |
+| Cola | Encolar | O(1) |
+| Cola | Desencolar | O(1) |
+| Cola | Consultar el frente | O(1) |
+| Pila | Apilar | O(1) |
+| Pila | Desapilar | O(1) |
+| Pila | Consultar el tope | O(1) |
+| Registro clínico | Consultar historial por mascota | O(1) promedio |
+| Registro clínico | Registrar atención | O(1) |
+| Editor | Agregar atención | O(1) |
+| Editor | Eliminar atención por condición | O(n) |
+| Catálogo | Contar servicios | O(n) |
+| Catálogo | Buscar servicio | O(n) |
+| Catálogo | Obtener ruta | O(n) |
+| Catálogo | Calcular precio de paquete | O(n) |
 
-## Documentación
+**Convenciones:** `n` representa la cantidad de elementos examinados. Las operaciones recursivas de la lista utilizan además espacio de pila de llamadas proporcional a la cantidad de nodos.
 
-En `bitacora.md` se encuentran los diagramas, las pruebas realizadas y el análisis de complejidad de las estructuras.
+## 7. Criterios de selección de estructuras
 
-## Versión
+- **Lista enlazada:** permite almacenar historiales dinámicos y realizar inserciones y eliminaciones sin desplazar los demás elementos.
+- **Cola:** respeta el orden de llegada de las mascotas y facilita la prioridad entre urgencias y consultas generales.
+- **Pila:** permite recuperar el estado anterior de los historiales mediante deshacer y rehacer.
+- **Objeto de historiales:** permite localizar rápidamente el historial asociado a una mascota.
+- **Objetos anidados:** representan la jerarquía de categorías, subcategorías y servicios del catálogo.
 
-**v0.1** — Integración de historiales clínicos, operaciones de listas enlazadas y generación de reportes.
+## 8. Bitácora de desarrollo
 
-## Cola FIFO
+El archivo `bitacora.md` contiene el registro de los 12 MiniRetos, las implementaciones realizadas, las pruebas, los análisis de complejidad y las decisiones tomadas durante el desarrollo.
 
-Se implementó una cola enlazada utilizando la clase `Nodo` para gestionar los turnos de atención veterinaria.
+## 9. Versión final
 
-### Funcionalidades
+**Patitas Motor v1.0**
 
-- `encolar(dato)`: agrega un turno al final de la cola.
-- `desencolar()`: retira y devuelve el primer turno.
-- `verFrente()`: consulta el primer turno sin retirarlo.
-- `estaVacia()`: comprueba si la cola está vacía.
-- `tamanio()`: devuelve la cantidad de turnos registrados.
-
-### Archivos
-
-- `src/Cola.js`: implementación de la cola enlazada.
-- `pruebas/cola.js`: pruebas de funcionamiento con cinco turnos.
-- `pruebas/comparacion.js`: comparación de rendimiento con 100.000 turnos.
-
-### Ejecutar las pruebas
-
-```bash
-node pruebas/cola.js
-node pruebas/comparacion.js
-```
-
-## MiniReto 6: Sistema de recepción con prioridad
-
-Se implementó un sistema de recepción veterinaria que utiliza dos colas FIFO:
-
-- Cola de urgencias.
-- Cola de consultas generales.
-
-Las urgencias tienen prioridad, pero se respeta el orden de llegada dentro de cada categoría.
-
-### Archivos
-
-- `src/Recepcion.js`: administra las dos colas y la prioridad.
-- `src/simulacion.js`: simula las llegadas y atenciones, calcula los tiempos de espera y los promedios.
-
-### Ejecutar la simulación
-
-```bash
-node src/simulacion.js
-```
-
-### MiniReto 7: Pilas y deshacer/rehacer
-
-Se implementó una estructura de datos tipo pila utilizando nodos enlazados, con operaciones de apilar, desapilar, consultar el tope, verificar si está vacía y obtener su tamaño.
-
-También se desarrolló un editor de historiales clínicos que permite agregar y eliminar atenciones, deshacer acciones y rehacerlas mediante dos pilas.
-
-**Archivos principales:**
-- `src/Pila.js`
-- `src/Editor.js`
-- `pruebas/pila.js`
-- `pruebas/editor.js`
-
-**Pruebas:** Se verificó la secuencia de agregar A, agregar B, eliminar A, deshacer dos veces, rehacer, agregar C e intentar rehacer nuevamente.
-
-## Versión v0.2 - Integración del motor Patitas
-
-### Funcionalidades
-
-El motor Patitas integra las siguientes estructuras de datos:
-
-- **Colas (FIFO):** organizan la recepción de mascotas y priorizan las urgencias.
-- **Pilas (LIFO):** permiten deshacer y rehacer acciones del historial clínico.
-- **Listas enlazadas:** almacenan las atenciones de cada mascota.
-- **Registro clínico:** administra los historiales individuales.
-- **Editor:** permite corregir registros equivocados.
-- **Recepción:** administra los turnos de urgencias y consultas generales.
-
-### Simulación completa
-
-La simulación representa una mañana de atención veterinaria con siete mascotas.
-
-Incluye:
-- Registro de llegadas.
-- Atención prioritaria de urgencias.
-- Cálculo de tiempos de espera.
-- Registro automático de las atenciones terminadas.
-- Corrección de un registro equivocado mediante deshacer.
-- Consulta de los historiales clínicos.
-- Validación cuando la sala está vacía.
-
-### Cómo ejecutar
-
-Desde la carpeta principal del proyecto, ejecuta:
-
-```bash
-node src/simulacion.js
-```
-
-Para probar las estructuras individualmente:
-
-```bash
-node pruebas/cola.js
-node pruebas/pila.js
-node pruebas/editor.js
-node pruebas/lista.js
-```
-
-### Resultado esperado
-
-La simulación atiende siete mascotas, calcula los promedios de espera y muestra los historiales clínicos actualizados.
-
-**Versión:** v0.2
+Versión integrada que reúne las estructuras de datos, las funcionalidades del dominio veterinario, el catálogo de servicios, la simulación de atención y las pruebas generales del proyecto.

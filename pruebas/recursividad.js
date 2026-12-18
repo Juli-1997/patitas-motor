@@ -1,4 +1,4 @@
-const RegistroClinico = require("../src/RegistroClinico");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
 
 // Crear el registro clínico
 const registro = new RegistroClinico();
@@ -112,7 +112,7 @@ console.log("\n==================================");
 console.log(" PRUEBA DE 100.000 ATENCIONES");
 console.log("==================================");
 
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 const historialGrande = new ListaEnlazada();
 
